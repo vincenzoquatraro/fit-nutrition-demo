@@ -7,6 +7,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 ::placeholder{color:var(--mute);opacity:1}
 :focus-visible,.cerca:focus-within{outline:2px solid #FFFFFF;outline-offset:0;box-shadow:0 0 0 5px #141414}
 .sl{overflow-anchor:none;grid-area:1/1;position:relative;overflow:hidden;visibility:hidden}
+.giostra{touch-action:pan-y}.giostra .sl{cursor:grab;-webkit-user-select:none;user-select:none}.giostra.tirata,.giostra.tirata *{cursor:grabbing!important}.giostra img{-webkit-user-drag:none}
 .sl.prev{visibility:visible;z-index:1}
 .sl.on{visibility:visible;z-index:2}
 .sl.on.muovi{animation:taglio .85s cubic-bezier(.7,0,.15,1) backwards}
@@ -28,6 +29,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 .sl.on .vi img:nth-child(2){animation-delay:.25s}.sl.on .vi img:nth-child(3){animation-delay:.32s}.sl.on .vi img:nth-child(4){animation-delay:.39s}.sl.on .vi img:nth-child(5){animation-delay:.46s}.sl.on .vi img:nth-child(6){animation-delay:.53s}
 .sl.on .foto{animation:zoom 7s ease-out backwards}
 .riempi{position:absolute;left:0;top:0;height:5px;width:100%;background:#FFFFFF;transform-origin:left;animation:riempi 6s linear both}
+.sl.on.fermo .tx>*,.sl.on.fermo .vi img,.sl.on.fermo .foto{animation:none}
 @keyframes taglio{from{clip-path:polygon(118% 0,118% 0,100% 100%,100% 100%)}to{clip-path:polygon(0 0,118% 0,100% 100%,-18% 100%)}}
 @keyframes sale{from{opacity:0;translate:0 34px}}
 @keyframes entra{from{opacity:0;translate:38% 8%}}
