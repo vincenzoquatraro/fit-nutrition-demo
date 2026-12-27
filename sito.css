@@ -234,7 +234,7 @@ aside[role=dialog]{border-radius:28px 0 0 28px;overflow:hidden}
 .tile .ico{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(224,31,37,.13);color:#E01F25}
 .chiaro .tile .ico{background:rgba(224,31,37,.09)}
 .tile.alto{flex-direction:column;align-items:flex-start;gap:10px;padding:22px 22px 24px}
-.tile.alto h3{margin:6px 0 0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tile.alto h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
 .tile.alto p{margin:0;color:var(--mute)}
 .tile.alto a,.tile.alto p{overflow-wrap:anywhere}
 @media (hover:hover){.tile:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(0,0,0,.55)}.tile:hover .ico svg{animation:ico-salta .5s cubic-bezier(.3,1.6,.5,1)}}
@@ -333,31 +333,21 @@ html:not(.scorso) .testata.sopra .carr[style*="var(--campo)"]{background:rgba(25
 .giostra .tx button{min-height:54px!important}
 }
 
-/* quattro riquadri sotto la hero, ognuno col suo colore */
-.rassicura{gap:14px!important;padding:22px 32px!important}
-.pregio{--a:#6AA8FF;position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;min-height:152px;padding:18px 20px 20px;border-radius:24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;
-background:radial-gradient(130% 100% at 100% 0%,color-mix(in srgb,var(--a) 30%,transparent),transparent 62%),linear-gradient(160deg,color-mix(in srgb,var(--a) 9%,var(--alt2)),var(--alt2));
-box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 22%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.p1{--a:#6AA8FF}.p2{--a:#3FCF8E}.p3{--a:#FFB547}.p4{--a:#FF7A85}
-.chiaro .p1{--a:#2F6FD6}.chiaro .p2{--a:#16915A}.chiaro .p3{--a:#C47A00}.chiaro .p4{--a:#D8323C}
-.pregio .ico{width:42px;height:42px;margin-bottom:10px;border-radius:13px;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a);display:flex;align-items:center;justify-content:center}
-.pg-fondo{position:absolute;right:-18px;bottom:-22px;z-index:-1;width:118px;height:118px;color:var(--a);opacity:.16;rotate:-10deg;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pg-e{font-size:14px;font-weight:700;color:var(--mute);letter-spacing:.01em}
-.pregio strong{font-size:25px;line-height:1.08;font-weight:900;letter-spacing:-.025em;color:var(--ink)}
-.pg-s{margin-top:2px;font-size:14px;font-weight:500;line-height:1.35;color:var(--mute)}
-.pg-chip{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.pg-chip b{padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--a) 18%,var(--bg));font-size:13.5px;font-weight:800;color:var(--ink)}
-@media (hover:hover){
-.pregio:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 45%,transparent),0 22px 40px -24px color-mix(in srgb,var(--a) 70%,#000)}
-.p1:hover .pg-fondo{transform:translateX(26px)}.p2:hover .pg-fondo{transform:translateY(-10px) rotate(8deg)}
-.p3:hover .pg-fondo{transform:rotate(-16deg) scale(1.08)}.p4:hover .pg-fondo{transform:scale(1.15)}
-.p1:hover .ico svg{animation:pg-va .6s cubic-bezier(.3,1.4,.5,1)}.p2:hover .ico svg,.p3:hover .ico svg,.p4:hover .ico svg{animation:ico-salta .5s cubic-bezier(.3,1.6,.5,1)}
-}
-@keyframes pg-va{40%{transform:translateX(5px)}}
+/* quattro vantaggi sotto la hero: solo tipografia, un filo sottile sopra ognuno */
+section[aria-label="Perché comprare qui"]{background:var(--bg)}
+.rassicura{gap:28px 40px!important;padding:44px 32px 52px!important}
+.pregio{position:relative;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.pregio::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.pregio::after{content:"";position:absolute;left:0;top:0;width:44px;height:2px;background:#E01F25}
+.pregio strong{font-size:clamp(44px,4.6vw,68px);line-height:.92;font-weight:900;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pregio small{font-size:.36em;font-weight:800;letter-spacing:-.01em;color:var(--mute)}
+.pregio span{max-width:28ch;font-size:15.5px;font-weight:500;line-height:1.45;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.pregio::after{animation:filo linear both;animation-timeline:view();animation-range:entry 30% entry 100%;transform-origin:left}
+}}
+@keyframes filo{from{transform:scaleX(0)}}
 @media (max-width:1000px){.rassicura{grid-template-columns:1fr 1fr}}
-@media (max-width:800px){.rassicura{gap:10px!important;padding:16px 16px 6px!important}
-.pregio{min-height:0;padding:14px 14px 16px;border-radius:20px}.pregio .ico{width:36px;height:36px;margin-bottom:6px;border-radius:11px}
-.pregio strong{font-size:19px}.pg-e,.pg-s{font-size:13px}.pg-chip{gap:4px}.pg-chip b{padding:4px 8px;font-size:12px}.pg-fondo{width:90px;height:90px}}
+@media (max-width:800px){.rassicura{gap:26px 18px!important;padding:30px 20px 34px!important}.pregio{padding-top:14px;gap:8px}.pregio strong{font-size:40px}.pregio span{font-size:14px}}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 [role=dialog]{max-height:none!important;height:100dvh}
 button:not(:disabled):active{transform:translateY(1px)}
