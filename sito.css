@@ -277,6 +277,52 @@ aside[role=dialog] [style*="padding: 14px 0"]{animation:schermo .45s cubic-bezie
 @keyframes pop1{0%{scale:.4}60%{scale:1.25}}
 @keyframes traccia{from{stroke-dashoffset:30}}
 .ok-segno{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px -16px var(--ok)}
+
+/* scaffale: cambio categoria (classe g1/g2 alternata per far ripartire l'animazione) e parete che sfuma */
+@property --w{syntax:'<color>';inherits:true;initial-value:#FFFFFF}
+@property --w2{syntax:'<color>';inherits:true;initial-value:#FFFFFF}
+@property --p{syntax:'<color>';inherits:true;initial-value:#737D87}
+.ripiano{transition:--w .7s ease,--w2 .7s ease,--p .7s ease}
+.filtri button{transition:background-color .25s,color .25s,scale .2s}
+@media (prefers-reduced-motion:no-preference){
+#catalogo.g1 .pz{animation:cade-a .75s cubic-bezier(.2,.9,.25,1.15) backwards calc(var(--i)*70ms + 60ms)}
+#catalogo.g2 .pz{animation:cade-b .75s cubic-bezier(.2,.9,.25,1.15) backwards calc(var(--i)*70ms + 60ms)}
+#catalogo.g1 .filtri [aria-pressed=true]{animation:pill-a .45s cubic-bezier(.3,1.6,.5,1)}
+#catalogo.g2 .filtri [aria-pressed=true]{animation:pill-b .45s cubic-bezier(.3,1.6,.5,1)}
+.pz.preso .pz-foto{animation:preso .5s cubic-bezier(.3,1.6,.5,1)}
+}
+@keyframes cade-a{from{opacity:0;translate:0 -46px;rotate:-2.5deg}60%{opacity:1}}
+@keyframes cade-b{from{opacity:0;translate:0 -46px;rotate:-2.5deg}60%{opacity:1}}
+@keyframes pill-a{40%{scale:1.1}}
+@keyframes pill-b{40%{scale:1.1}}
+@keyframes preso{40%{scale:.9}}
+.volo{position:fixed;z-index:80;margin:0;object-fit:contain;pointer-events:none;will-change:transform,opacity}
+
+/* hero alta quanto lo schermo: testata + hero + schede riempiono la prima schermata */
+.giostra{--hh:clamp(500px,calc(100vh - 146px),940px)}
+@supports (height:100svh){.giostra{--hh:clamp(500px,calc(100svh - 146px),940px)}}
+@media (min-width:801px){
+.giostra .in{height:var(--hh)}
+.davanti{height:calc(var(--hh)*.95);bottom:calc(var(--hh)*-.06)}
+.dietro{height:calc(var(--hh)*.67)}
+.dott{height:calc(var(--hh)*.93)}
+.giostra .tx h1>span{font-size:min(clamp(112px,15.5vw,224px),calc(var(--hh)*.3))!important}
+}
+@media (min-width:641px) and (max-width:800px){.giostra{--hh:calc(100vh - 134px)}@supports (height:100svh){.giostra{--hh:calc(100svh - 134px)}}}
+@media (max-width:640px){.giostra{--hh:calc(100vh - 122px)}@supports (height:100svh){.giostra{--hh:calc(100svh - 122px)}}}
+@media (max-width:800px){
+.giostra .in{height:max(var(--hh),480px);min-height:0;grid-template-rows:auto minmax(0,1fr)}
+.giostra .vi{height:auto;min-height:0}
+.giostra .davanti{height:min(112%,440px);bottom:-6%}.giostra .dietro{height:min(84%,330px)}.giostra .dott{height:min(104%,470px)}
+.giostra .foto{height:100%;max-height:none}
+}
+@media (max-width:800px) and (max-height:760px){
+.giostra .tx{padding-top:20px;gap:14px}
+.giostra .tx h1{font-size:30px!important}.giostra .tx h1>span{font-size:84px!important}
+.giostra .tx h2{font-size:42px!important}
+.giostra .tx p{font-size:15.5px!important;line-height:1.38!important}
+.giostra .tx button{min-height:54px!important}
+}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 [role=dialog]{max-height:none!important;height:100dvh}
 button:not(:disabled):active{transform:translateY(1px)}
