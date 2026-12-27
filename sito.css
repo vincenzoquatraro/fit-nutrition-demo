@@ -353,21 +353,33 @@ section[aria-label="Perché comprare qui"]{background:var(--bg)}
 .scuro{--fx0:#0C0D0F;--fx1:#5C0E18;--fx2:#FF2A30;--fxk:.95;--vetro:rgba(22,24,27,.62)}
 .chiaro{--fx0:#F4F1F1;--fx1:#F2B9BC;--fx2:#E8323A;--fxk:.8;--vetro:rgba(255,255,255,.7)}
 
-/* sezioni a tutta larghezza, bordi dritti: tra l'una e l'altra una fascia dove scorre il fumo */
-section[aria-label="Perché comprare qui"],.quiz,#catalogo,.barre,#chi,#aiuto,section[aria-label="Altri prodotti"],section[aria-label="Scheda prodotto"],main.pag,main[style*="max-width: 760px"]{margin:72px 0 0!important;border-radius:0!important;overflow:clip;width:auto!important;max-width:none!important;box-sizing:border-box}
-footer{max-width:none!important;margin:72px 0 0!important;padding:32px max(32px,calc(50% - 660px))!important;border-radius:0}
-section[aria-label="Perché comprare qui"],.quiz,#aiuto,footer,section[aria-label="Scheda prodotto"],main.pag,main[style*="max-width: 760px"]{background:var(--vetro)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(255,255,255,.05);border:0!important}
-.chiaro section[aria-label="Perché comprare qui"],.chiaro .quiz,.chiaro #aiuto,.chiaro footer,.chiaro section[aria-label="Scheda prodotto"],.chiaro main.pag{box-shadow:inset 0 1px 0 rgba(0,0,0,.05),inset 0 -1px 0 rgba(0,0,0,.05)}
+/* sezioni unite, a tutta larghezza e con bordi dritti; il fumo passa dietro a quelle in vetro */
+section[aria-label="Perché comprare qui"],.quiz,#catalogo,.barre,#chi,#aiuto,section[aria-label="Altri prodotti"],section[aria-label="Scheda prodotto"],main.pag,main[style*="max-width: 760px"]{margin:0!important;border-radius:0!important;overflow:clip;width:auto!important;max-width:none!important;box-sizing:border-box}
+footer{max-width:none!important;margin:0!important;padding:32px max(32px,calc(50% - 660px))!important;border-radius:0}
+section[aria-label="Perché comprare qui"],.quiz,#aiuto,footer,section[aria-label="Scheda prodotto"],main.pag,main[style*="max-width: 760px"]{background:var(--vetro)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:0!important;box-shadow:none!important}
 section[aria-label="Scheda prodotto"]{padding:32px max(32px,calc(50% - 628px)) 64px!important}
 main.pag{padding-left:max(24px,calc(50% - 560px))!important;padding-right:max(24px,calc(50% - 560px))!important}
 main[style*="max-width: 760px"]{padding-left:max(24px,calc(50% - 380px))!important;padding-right:max(24px,calc(50% - 380px))!important}
 @media (max-width:800px){
-section[aria-label="Perché comprare qui"],.quiz,#catalogo,.barre,#chi,#aiuto,section[aria-label="Altri prodotti"],section[aria-label="Scheda prodotto"],main.pag,main[style*="max-width: 760px"]{margin:40px 0 0!important}
-footer{margin:40px 0 0!important;padding:24px 20px!important}
+footer{padding:24px 20px!important}
 section[aria-label="Scheda prodotto"]{padding:16px 20px 40px!important}
 main.pag{padding-left:16px!important;padding-right:16px!important}
 .palco{margin:0!important;border-radius:18px!important}
 }
+
+/* parallasse: solo computer, solo transform, spenta con reduced-motion o dove manca animation-timeline */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference) and (min-width:801px){
+.rassicura,.pi-testa,#barrette .barre-in>div:first-child,#aiuto>div{animation:para linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+.rassicura{--pa:-40px}
+.pi-testa{--pa:-70px}
+#barrette .barre-in>div:first-child{--pa:-60px}
+#aiuto>div{--pa:-30px}
+#chi img{animation:rivela linear both,para-su linear both;animation-timeline:view(),view();animation-range:entry 0% entry 55%,cover 0% cover 100%}
+#chi h2,#chi p{animation:rivela linear both,para linear both;animation-timeline:view(),view();animation-range:entry 0% entry 55%,cover 0% cover 100%;--pa:-45px}
+.quiz [aria-live]{animation:rivela linear both,para linear both;animation-timeline:view(),view();animation-range:entry 0% entry 55%,cover 0% cover 100%;--pa:30px}
+}}
+@keyframes para{from{transform:translateY(var(--pa,40px))}to{transform:translateY(calc(var(--pa,40px) * -1))}}
+@keyframes para-su{from{transform:translateY(110px)}to{transform:translateY(0)}}
 
 /* tornare indietro */
 .torna{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
