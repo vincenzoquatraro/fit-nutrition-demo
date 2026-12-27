@@ -210,9 +210,7 @@ aside[role=dialog]{border-radius:28px 0 0 28px;overflow:hidden}
 @media (max-width:800px){aside[role=dialog]{border-radius:24px 24px 0 0;align-self:flex-end;max-height:92vh}}
 
 /* hero a card su desktop */
-@media (min-width:801px){
-.giostra{margin:12px 16px 0}.giostra>div:first-child{border-radius:32px;isolation:isolate}
-}
+
 
 /* comparsa allo scorrimento: solo dove esiste animation-timeline, altrimenti tutto resta fermo e visibile */
 @supports (animation-timeline:view()){
@@ -298,23 +296,34 @@ aside[role=dialog] [style*="padding: 14px 0"]{animation:schermo .45s cubic-bezie
 @keyframes preso{40%{scale:.9}}
 .volo{position:fixed;z-index:80;margin:0;object-fit:contain;pointer-events:none;will-change:transform,opacity}
 
-/* hero alta quanto lo schermo: testata + hero + schede riempiono la prima schermata */
-.giostra{--hh:clamp(500px,calc(100vh - 146px),940px)}
-@supports (height:100svh){.giostra{--hh:clamp(500px,calc(100svh - 146px),940px)}}
+/* hero a tutto schermo: passa sotto la testata, che resta trasparente e sfumata finché c'è la hero */
+.giostra{--hh:max(560px,calc(100vh - 56px));--hi:calc(var(--hh) - var(--th,78px))}
+@supports (height:100svh){.giostra{--hh:max(560px,calc(100svh - 56px))}}
+.testata.sopra{margin-bottom:calc(-1 * var(--th,78px));background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#FFFFFF;animation:none;transition:color .35s}
+.testata.sopra::before,.testata.sopra::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
+.testata.sopra::before{bottom:-48px;background:linear-gradient(rgba(8,9,11,.7),rgba(8,9,11,.32) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.testata.sopra::after{background:var(--testa);box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0}
+.testata.sopra .testata-in{position:relative;z-index:1}
+.testata.sopra .cerca,.testata.sopra .carr{transition:background-color .35s,color .35s}
+html.scorso .testata.sopra{color:var(--ink)}
+html.scorso .testata.sopra::before{opacity:0}
+html.scorso .testata.sopra::after{opacity:1}
+html:not(.scorso) .testata.sopra .cerca{background:rgba(255,255,255,.14);color:#FFFFFF}
+html:not(.scorso) .testata.sopra .cerca input::placeholder{color:rgba(255,255,255,.78)}
+html:not(.scorso) .testata.sopra .carr[style*="var(--campo)"]{background:rgba(255,255,255,.16)!important;color:#FFFFFF!important}
+.giostra .in{box-sizing:border-box;padding-top:var(--th,78px)}
 @media (min-width:801px){
 .giostra .in{height:var(--hh)}
-.davanti{height:calc(var(--hh)*.95);bottom:calc(var(--hh)*-.06)}
-.dietro{height:calc(var(--hh)*.67)}
-.dott{height:calc(var(--hh)*.93)}
-.giostra .tx h1>span{font-size:min(clamp(112px,15.5vw,224px),calc(var(--hh)*.3))!important}
+.davanti{height:calc(var(--hi)*.95);bottom:calc(var(--hi)*-.06)}
+.dietro{height:calc(var(--hi)*.67)}
+.dott{height:calc(var(--hi)*.93)}
+.giostra .tx h1>span{font-size:min(clamp(112px,15.5vw,224px),calc(var(--hi)*.3))!important}
 }
-@media (min-width:641px) and (max-width:800px){.giostra{--hh:calc(100vh - 134px)}@supports (height:100svh){.giostra{--hh:calc(100svh - 134px)}}}
-@media (max-width:640px){.giostra{--hh:calc(100vh - 122px)}@supports (height:100svh){.giostra{--hh:calc(100svh - 122px)}}}
 @media (max-width:800px){
-.giostra .in{height:max(var(--hh),480px);min-height:0;grid-template-rows:auto minmax(0,1fr)}
+.giostra .in{height:max(var(--hh),560px);min-height:0;grid-template-rows:auto minmax(0,1fr)}
 .giostra .vi{height:auto;min-height:0}
 .giostra .davanti{height:min(112%,440px);bottom:-6%}.giostra .dietro{height:min(84%,330px)}.giostra .dott{height:min(104%,470px)}
-.giostra .foto{height:100%;max-height:none}
+.giostra .foto{height:min(58%,calc(100% - 300px));max-height:none}
 }
 @media (max-width:800px) and (max-height:760px){
 .giostra .tx{padding-top:20px;gap:14px}
@@ -323,6 +332,32 @@ aside[role=dialog] [style*="padding: 14px 0"]{animation:schermo .45s cubic-bezie
 .giostra .tx p{font-size:15.5px!important;line-height:1.38!important}
 .giostra .tx button{min-height:54px!important}
 }
+
+/* quattro riquadri sotto la hero, ognuno col suo colore */
+.rassicura{gap:14px!important;padding:22px 32px!important}
+.pregio{--a:#6AA8FF;position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;min-height:152px;padding:18px 20px 20px;border-radius:24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+background:radial-gradient(130% 100% at 100% 0%,color-mix(in srgb,var(--a) 30%,transparent),transparent 62%),linear-gradient(160deg,color-mix(in srgb,var(--a) 9%,var(--alt2)),var(--alt2));
+box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 22%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.p1{--a:#6AA8FF}.p2{--a:#3FCF8E}.p3{--a:#FFB547}.p4{--a:#FF7A85}
+.chiaro .p1{--a:#2F6FD6}.chiaro .p2{--a:#16915A}.chiaro .p3{--a:#C47A00}.chiaro .p4{--a:#D8323C}
+.pregio .ico{width:42px;height:42px;margin-bottom:10px;border-radius:13px;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a);display:flex;align-items:center;justify-content:center}
+.pg-fondo{position:absolute;right:-18px;bottom:-22px;z-index:-1;width:118px;height:118px;color:var(--a);opacity:.16;rotate:-10deg;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pg-e{font-size:14px;font-weight:700;color:var(--mute);letter-spacing:.01em}
+.pregio strong{font-size:25px;line-height:1.08;font-weight:900;letter-spacing:-.025em;color:var(--ink)}
+.pg-s{margin-top:2px;font-size:14px;font-weight:500;line-height:1.35;color:var(--mute)}
+.pg-chip{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pg-chip b{padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--a) 18%,var(--bg));font-size:13.5px;font-weight:800;color:var(--ink)}
+@media (hover:hover){
+.pregio:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 45%,transparent),0 22px 40px -24px color-mix(in srgb,var(--a) 70%,#000)}
+.p1:hover .pg-fondo{transform:translateX(26px)}.p2:hover .pg-fondo{transform:translateY(-10px) rotate(8deg)}
+.p3:hover .pg-fondo{transform:rotate(-16deg) scale(1.08)}.p4:hover .pg-fondo{transform:scale(1.15)}
+.p1:hover .ico svg{animation:pg-va .6s cubic-bezier(.3,1.4,.5,1)}.p2:hover .ico svg,.p3:hover .ico svg,.p4:hover .ico svg{animation:ico-salta .5s cubic-bezier(.3,1.6,.5,1)}
+}
+@keyframes pg-va{40%{transform:translateX(5px)}}
+@media (max-width:1000px){.rassicura{grid-template-columns:1fr 1fr}}
+@media (max-width:800px){.rassicura{gap:10px!important;padding:16px 16px 6px!important}
+.pregio{min-height:0;padding:14px 14px 16px;border-radius:20px}.pregio .ico{width:36px;height:36px;margin-bottom:6px;border-radius:11px}
+.pregio strong{font-size:19px}.pg-e,.pg-s{font-size:13px}.pg-chip{gap:4px}.pg-chip b{padding:4px 8px;font-size:12px}.pg-fondo{width:90px;height:90px}}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 [role=dialog]{max-height:none!important;height:100dvh}
 button:not(:disabled):active{transform:translateY(1px)}
