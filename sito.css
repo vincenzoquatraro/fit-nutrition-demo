@@ -246,7 +246,6 @@ aside[role=dialog]{border-radius:28px 0 0 28px;overflow:hidden}
 .rassicura li:nth-child(3),.dose-v:nth-child(4){animation-range:entry 12% entry 67%}
 .rassicura li:nth-child(4){animation-range:entry 18% entry 73%}
 @media (min-width:801px){
-.giostra{animation:allontana linear both;animation-timeline:view();animation-range:exit 0% exit 90%;transform-origin:50% 0}
 }
 }
 }
@@ -322,8 +321,8 @@ aside[role=dialog] [style*="padding: 14px 0"]{animation:schermo .45s cubic-bezie
 .volo{position:fixed;z-index:80;margin:0;object-fit:contain;pointer-events:none;will-change:transform,opacity}
 
 /* hero a tutto schermo: passa sotto la testata, che resta trasparente e sfumata finché c'è la hero */
-.giostra{--hh:clamp(560px,calc(100vh - 56px),1100px);--hi:calc(var(--hh) - var(--th,78px))}
-@supports (height:100svh){.giostra{--hh:clamp(560px,calc(100svh - 56px),1100px)}}
+.giostra{--hh:clamp(560px,100vh,1100px);--hi:calc(var(--hh) - var(--th,78px))}
+@supports (height:100svh){.giostra{--hh:clamp(560px,100svh,1100px)}}
 .testata.sopra{margin-bottom:calc(-1 * var(--th,78px));background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#FFFFFF;animation:none;transition:color .35s}
 .testata.sopra::before,.testata.sopra::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
 .testata.sopra::before{bottom:-48px;background:linear-gradient(rgba(8,9,11,.7),rgba(8,9,11,.32) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
@@ -368,13 +367,13 @@ section[aria-label="Perché comprare qui"]{background:var(--bg)}
 @media (max-width:800px){.rassicura{gap:14px 18px!important;padding:20px 20px!important}.pregio strong{font-size:15px}.pregio span{font-size:13.5px}}
 
 .fx-fondo{position:fixed;inset:0;z-index:-1;width:100%;height:100%;display:block;pointer-events:none}
-.scuro{--fx0:#0C0D0F;--fx1:#5C0E18;--fx2:#FF2A30;--fxk:.95;--vetro:rgba(22,24,27,.62)}
-.chiaro{--fx0:#F4F1F1;--fx1:#F2B9BC;--fx2:#E8323A;--fxk:.8;--vetro:rgba(255,255,255,.7)}
+.scuro{--vetro:var(--bg)}
+.chiaro{--vetro:var(--bg)}
 
 /* sezioni unite, a tutta larghezza e con bordi dritti; il fumo passa dietro a quelle in vetro */
 section[aria-label="Perché comprare qui"],.quiz,#catalogo,.barre,#chi,#aiuto,section[aria-label="Altri prodotti"],section[aria-label="Scheda prodotto"],main.pag,main[style*="max-width: 760px"]{margin:0!important;border-radius:0!important;overflow:clip;width:auto!important;max-width:none!important;box-sizing:border-box}
 footer{max-width:none!important;margin:0!important;padding:32px max(32px,calc(50% - 660px))!important;border-radius:0}
-section[aria-label="Perché comprare qui"],.quiz,#aiuto,footer,section[aria-label="Scheda prodotto"],main.pag,main[style*="max-width: 760px"]{background:var(--vetro)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:0!important;box-shadow:none!important}
+section[aria-label="Perché comprare qui"],.quiz,#aiuto,footer,section[aria-label="Scheda prodotto"],main.pag,main[style*="max-width: 760px"]{background:var(--vetro)!important;border:0!important;box-shadow:none!important}
 section[aria-label="Scheda prodotto"]{padding:32px max(32px,calc(50% - 628px)) 64px!important}
 main.pag{padding-left:max(24px,calc(50% - 560px))!important;padding-right:max(24px,calc(50% - 560px))!important}
 main[style*="max-width: 760px"]{padding-left:max(24px,calc(50% - 380px))!important;padding-right:max(24px,calc(50% - 380px))!important}
@@ -440,6 +439,85 @@ header .indietro{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)
 .el-nome{grid-area:nome}.el-dose{grid-area:dose}.el-prezzo{grid-area:prezzo;text-align:right;font-size:17px}.el-riga .metti{grid-area:metti;min-height:40px;padding:0 14px;font-size:13.5px}
 .el-nome a{font-size:15.5px}.el-nome span{font-size:13px}
 }
+
+/* hero: sotto le slide solo pillole tonde che si riempiono, niente titoli */
+.giostra>div:last-child{background:transparent!important;position:relative;z-index:3;margin-top:-44px}
+.giostra>div:last-child>div{max-width:none!important;height:44px;padding:0 max(20px,calc(50% - 660px))!important;align-items:center!important;gap:14px!important}
+.schede{display:flex!important;justify-content:center;gap:8px!important}
+.pallino{width:56px;height:44px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pista{position:relative;display:block;width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.32);overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:background-color .25s,height .25s}
+.pallino[aria-current=true] .pista{background:rgba(255,255,255,.4)}
+.pista .riempi{height:100%!important;border-radius:999px;background:#FFFFFF}
+@media (hover:hover){.pallino:hover .pista{background:rgba(255,255,255,.6);height:8px}}
+.giostra:has(.f1.on) .pista,.giostra:has(.f3.on) .pista{background:rgba(20,20,20,.22)}
+.giostra:has(.f1.on) .pista .riempi,.giostra:has(.f3.on) .pista .riempi{background:#141414}
+.giostra:has(.f1.on)>div:last-child button:not(.pallino) svg,.giostra:has(.f3.on)>div:last-child button:not(.pallino) svg{fill:#141414}
+.giostra:has(.f2.on) .pista{background:var(--line)}.giostra:has(.f2.on) .pista .riempi{background:var(--ink)}
+.giostra:has(.f2.on)>div:last-child button:not(.pallino) svg{fill:var(--ink)}
+.giostra>div:last-child button:not(.pallino){width:44px!important;min-height:44px!important;border-radius:50%!important}
+
+/* quiz: subito le domande */
+.pi-titolo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pi-in{display:block!important;padding-top:56px!important;padding-bottom:60px!important}
+.pi-box{max-width:960px;margin:0 auto}
+.pi-opz button::before{content:none!important;display:none!important}
+.pi-opz button,.pi-lista li{background:var(--alt2)!important;box-shadow:none!important}.pi-opz button[aria-pressed=true]{background:var(--ink)!important}
+.pi-step .ora button{background:var(--alt2)!important}
+.pi-opz button{display:flex!important;flex-direction:column;justify-content:center;gap:4px;min-height:84px!important}
+.pi-step .poi button{opacity:.45}
+.pi-step span:empty,.pi-step span>:only-child{justify-content:center}
+.pi-q h3{font-size:clamp(30px,3.2vw,44px)!important;letter-spacing:-.035em!important;margin-bottom:22px!important}
+@media (max-width:860px){.pi-in{padding-top:36px!important;padding-bottom:40px!important}.pi-q h3{font-size:28px!important}}
+
+/* pulsanti: risposta al passaggio del mouse e alla pressione */
+button,.metti,.pi-cta{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background-color .22s,color .22s,filter .22s}
+@media (hover:hover){
+button:not([aria-label="Chiudi il carrello"]):not(.pallino):not([role=tab]):hover{transform:translateY(-2px)}
+button[style*="#E01F25"]:hover,button[style*="#C8102E"]:hover,.pi-cta:hover,.metti:hover{filter:brightness(1.08);box-shadow:0 14px 30px -12px rgba(224,31,37,.75)}
+button[style*="background: #141414"]:hover{box-shadow:0 12px 26px -12px rgba(0,0,0,.7)}
+.pi-opz button:hover{box-shadow:inset 0 0 0 1.5px #E01F25,0 16px 30px -20px rgba(0,0,0,.7)!important}
+.gusti button:hover,.filtri button:hover{box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+}
+button:not([aria-label="Chiudi il carrello"]):active{transform:translateY(0) scale(.97);transition-duration:.08s}
+@media (prefers-reduced-motion:reduce){button:hover,button:active{transform:none!important}}
+
+/* carrello */
+div:has(>aside[role=dialog])>button[aria-label="Chiudi il carrello"]{background:rgba(8,9,10,.5)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+aside[role=dialog]{background:linear-gradient(180deg,var(--alt2),var(--bg) 260px)!important;border-radius:28px 0 0 28px;box-shadow:-30px 0 60px -30px rgba(0,0,0,.6);overflow:hidden}
+.chiaro aside[role=dialog]{background:linear-gradient(180deg,#F6F2F0,#FFFFFF 260px)!important}
+aside[role=dialog]>div:first-child{padding:24px 26px 16px!important}
+aside[role=dialog]>div:first-child button{border-radius:50%!important;background:var(--soft)!important}
+aside[role=dialog]>div:first-child button svg{stroke:var(--ink)}
+@media (hover:hover){aside[role=dialog]>div:first-child button:hover{background:#E01F25!important;transform:rotate(90deg)!important}aside[role=dialog]>div:first-child button:hover svg{stroke:#FFFFFF}}
+aside[role=dialog] [style*="height: 8px"]{height:6px!important;border-radius:999px!important;background:var(--soft)!important}
+aside[role=dialog] [style*="height: 8px"]>div{height:6px!important;border-radius:999px;background:linear-gradient(90deg,#E01F25,#FF7A45)!important;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+aside[role=dialog] [style*="height: 8px"]>div[style*="100%"]{background:linear-gradient(90deg,#1FA463,#3FBF82)!important}
+aside[role=dialog]>div:last-child{box-shadow:none!important;border-top:1px solid var(--line);background:var(--bg)}
+aside[role=dialog]>div:last-child button{border-radius:999px!important}
+@media (max-width:800px){aside[role=dialog]{border-radius:0}}
+
+/* scheda prodotto */
+section[aria-label="Scheda prodotto"]{background:radial-gradient(70% 60% at 25% 35%,var(--alt2),transparent 70%),var(--bg)!important}
+.pr-cat{margin:0 0 -8px;font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E01F25}
+.palco{box-shadow:0 40px 80px -50px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.04);border-radius:28px!important}
+.compra>div[role=group]{border:0!important;border-radius:999px!important;background:var(--soft)}
+.compra>div[role=group] button{border-radius:50%}
+@media (hover:hover){.compra>div[role=group] button:hover{background:var(--line)!important}}
+.compra>button{border-radius:999px!important}
+.gusti button{border:0!important;border-radius:999px!important}
+.fatti{margin:4px 0 0;width:100%;max-width:520px;display:flex;flex-direction:column}
+.fatti div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}
+.fatti div:last-child{border-bottom:1px solid var(--line)}
+.fatti dt{font-weight:800;color:var(--ink)}.fatti dd{margin:0;color:var(--mute)}
+.etichetta{background:var(--alt)!important}
+.etichetta h2{font-size:clamp(30px,3vw,44px)!important}
+.etichetta [role=table]{border:0!important;border-radius:22px!important;box-shadow:0 30px 60px -40px rgba(0,0,0,.7)}
+.voci{gap:0!important}
+.voce{padding:20px 0;border-top:1px solid var(--line)}.voce:last-child{border-bottom:1px solid var(--line)}
+.voce h3{font-size:14px!important;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px!important}
+.voce p{font-size:16.5px!important;line-height:1.6!important}
+.recensioni{background:var(--bg)}
+.recensioni>div{padding-top:56px!important;padding-bottom:64px!important}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 [role=dialog]{max-height:none!important;height:100dvh}
 button:not(:disabled):active{transform:translateY(1px)}
