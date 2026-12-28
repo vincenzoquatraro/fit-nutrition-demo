@@ -173,11 +173,13 @@ button,input{font-family:inherit}button{cursor:pointer}
 
 .barre{position:relative;overflow:clip;background:linear-gradient(165deg,#FFE07A,#FFB81A 62%,#FF9F0F);color:#141414;view-timeline:--rip block}
 .barre-in{max-width:1320px;margin:0 auto;padding:84px 32px 72px}
-.barre-griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin-top:20px}
+.barre-griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin-top:64px}
+#barrette .barre-in>div:first-child{position:relative;z-index:3}
 .bz{display:flex;flex-direction:column;align-items:center}
 .bz-foto{display:block;width:100%}.bz-foto img{width:128%;max-width:none;margin:-3% -14% -8%;display:block;transition:rotate .4s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.bz:hover .bz-foto img{rotate:-5deg}}
-.bz>div{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:800}
+.bz>div{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:800;position:relative;z-index:2}
+.bz-foto{position:relative;z-index:1}
 
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
 .finestra::before{animation:luce linear both;animation-timeline:--rip}
@@ -218,7 +220,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 .schede{grid-template-columns:repeat(4,minmax(0,1fr))!important}.schede button{min-height:40px!important;font-size:0!important;background-size:100% 4px!important;background-position:0 18px!important}
 .schede .riempi{top:18px;height:4px}
 .rassicura{display:grid!important;grid-template-columns:1fr 1fr;gap:14px 18px!important;padding:20px!important;font-size:15px!important;line-height:1.3}
-.barre-in{padding:56px 16px 44px}.barre-griglia{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}.bz>div{font-size:18px;gap:10px}
+.barre-in{padding:56px 16px 44px}.barre-griglia{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px;margin-top:28px}.bz>div{font-size:18px;gap:10px}
 .palco{height:330px;margin:0 -20px;border-radius:0}
 .pag{padding-left:20px!important;padding-right:20px!important}
 .gusti{flex-wrap:nowrap!important;overflow-x:auto;align-self:stretch;margin:0 -20px;padding:0 20px;scrollbar-width:none}.gusti button{flex:none}
@@ -361,16 +363,16 @@ html:not(.scorso) .testata.sopra .carr[style*="var(--campo)"]{background:rgba(25
 }
 
 /* quattro vantaggi sotto la hero: una striscia sottile, solo testo */
-section[aria-label="Perché comprare qui"]{background:var(--bg)}
-.rassicura{gap:12px 40px!important;padding:26px max(32px,calc(50% - 660px))!important;max-width:none!important;margin:0!important}
-.rassicura{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.pregio{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0}
-.pregio:first-child{justify-content:flex-start}.pregio:last-child{justify-content:flex-end}
+section[aria-label="Perché comprare qui"]{background:var(--alt2);border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+.rassicura{display:flex!important;flex-wrap:nowrap;justify-content:center!important;align-items:center;gap:0!important;padding:14px 32px!important;max-width:none!important;margin:0!important}
+.pregio{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:0 44px}
+.pregio+.pregio{border-left:1px solid var(--line)}
 .pregio>div{display:flex;flex-direction:column;gap:3px;min-width:0}
 .pg-i{flex:none;color:var(--ink);opacity:.85}
 .pregio strong{font-size:16.5px;line-height:1.25;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
 .pregio span{font-size:14.5px;font-weight:500;line-height:1.35;color:var(--mute)}
-@media (max-width:800px){.rassicura{gap:6px!important;padding:18px 10px!important}.pregio,.pregio:first-child,.pregio:last-child{flex-direction:column;justify-content:flex-start;gap:7px;text-align:center}.pg-i{width:24px;height:24px}.pregio strong{font-size:12.5px;letter-spacing:-.02em}.pregio span{font-size:11.5px}}
+@media (max-width:1000px){.pregio{padding:0 24px}}
+@media (max-width:800px){.rassicura{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start;padding:12px 6px!important}.pregio{flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;padding:0 6px}.pg-i{width:24px;height:24px}.pregio strong{font-size:12.5px;letter-spacing:-.02em}.pregio span{font-size:11.5px}}
 
 .fx-fondo{position:fixed;inset:0;z-index:-1;width:100%;height:100%;display:block;pointer-events:none}
 .scuro{--vetro:var(--bg)}
@@ -392,8 +394,7 @@ main.pag{padding-left:16px!important;padding-right:16px!important}
 
 /* parallasse: solo computer, solo transform, spenta con reduced-motion o dove manca animation-timeline */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference) and (min-width:801px){
-.rassicura,.pi-testa,#barrette .barre-in>div:first-child{animation:para linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-.rassicura{--pa:-40px}
+.pi-testa,#barrette .barre-in>div:first-child{animation:para linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 .pi-testa{--pa:-70px}
 #barrette .barre-in>div:first-child{--pa:-60px}
 #chi img{animation:rivela linear both,para-su linear both;animation-timeline:view(),view();animation-range:entry 0% entry 55%,cover 0% cover 100%}
@@ -463,7 +464,9 @@ header .indietro{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)
 .giostra>div:last-child button:not(.pallino){width:44px!important;min-height:44px!important;border-radius:50%!important}
 
 /* quiz: subito le domande */
-.pi-titolo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pi-titolo{max-width:960px;margin:0 auto 28px;font-size:clamp(34px,3.8vw,56px);font-weight:900;line-height:1.02;letter-spacing:-.035em}
+.pi-titolo span{color:#E01F25}
+@media (max-width:860px){.pi-titolo{font-size:32px;margin-bottom:20px}}
 .pi-in{display:block!important;padding-top:56px!important;padding-bottom:60px!important}
 .pi-box{max-width:960px;margin:0 auto}
 .pi-opz button::before{content:none!important;display:none!important}
